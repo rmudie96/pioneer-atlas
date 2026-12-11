@@ -1,6 +1,6 @@
 # Industrial history in PIONEER
 
-The place-profile context column lists its overlapping council areas and includes an **Explore industrial history** button. The dialog opens with a separate chart for every overlapping authority, rather than selecting one representative council. Each chart has its own labelled vertical scale. Charts and keyboard-accessible map shapes open the individual authority detail, with a return-to-all control. Areas with more than twelve authorities include a name filter. The dialog contains a historical council-area selector, a locator map with the TTWA outline, manufacturing/mining employment, manufacturing business history, accessible tables, CSV downloads and source notes. The original PIONEER opportunities and calculations are unchanged. On narrow screens the opportunity content appears before the supporting context column.
+The place-profile context column previews one clearly labelled historical council area and includes an **Explore industrial history** button. The dialog retains one large chart, alongside a prominent scrollable list of every overlapping council. Selecting a council button or a keyboard-accessible map shape updates the chart. Areas with more than twelve councils include a name filter. The dialog includes a locator map with the TTWA outline, manufacturing/mining employment, manufacturing business history, accessible tables, CSV downloads and source notes. The original PIONEER opportunities and calculations are unchanged. On narrow screens the opportunity content appears before the supporting context column.
 
 ## Data and geography
 
@@ -8,7 +8,7 @@ The source is the commissioned `Deindustrialisation_map.zip`, supplied in Decemb
 
 - Historical council geography contains 321 comparison areas based on 2016 LADs, including three grouped areas. All are preserved as supplied.
 - Source council polygons are projected from WGS84 into British National Grid and intersected with PIONEER's original 2011 TTWA polygons. Intersections no larger than 0.01 km² or 0.1% of the smaller polygon, whichever is larger, are excluded as boundary slivers. This is a geographical relationship, not an allocation of jobs.
-- Matching retains 584 relationships across all 149 TTWAs. All retained overlapping areas are displayed initially. The stored default-authority metadata is retained for backwards compatibility but is not used to choose a representative council in the interface.
+- Matching retains 584 relationships across all 149 TTWAs. All retained overlapping areas are visible in the council selector. The initial selection uses the stored default authority and is labelled as that council, not as a TTWA total.
 - Maps show whole historical council areas and the TTWA outline. Display polygons are simplified by 70 metres only after the matching calculation. Grouped historical areas are labelled explicitly.
 - Historical workforce estimates (1981–2018) and BRES employees (2015–2024) remain distinct. Both observations are preserved in the overlap years. The two series have different colours and line styles.
 - VAT enterprise stocks (1994–2008) and modern business local units (2010–2026) remain distinct. There is no 2009 observation. No closures estimate, cross-source percentage-change headline or comparison with potential FTE is calculated.
