@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { NeighbourhoodMap } from "./NeighbourhoodMap";
+import { IndustrialHistory } from "./IndustrialHistory";
 import { fetchDataset, readRoute, routeSearch, validateRoute } from "./model";
 import type { Dataset, Route } from "./model";
 import {
@@ -370,6 +371,7 @@ export function App() {
                 </Button>
               </div>
               <NeighbourhoodMap key={place.code} place={place} />
+              <IndustrialHistory key={`history-${place.code}`} place={place} />
             </aside>
           )}
           <section

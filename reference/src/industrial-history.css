@@ -1,0 +1,75 @@
+.industrial-history { padding: 26px 24px; border-top: 1px solid var(--line); background: var(--surface); }
+.industrial-history h2 { font-size: 24px; font-weight: 500; margin: 8px 0 12px; }
+.industrial-history p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+.industrial-history .history-preview-label { margin: 22px 0 8px; color: var(--text); }
+.history-preview-label strong, .history-preview-label span { display: block; }
+.history-preview-label span { font-size: 13px; margin-top: 3px; }
+.history-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.history-chart text { font-family: var(--font); font-size: 13px; fill: var(--text-secondary); }
+.history-chart-compact text { font-size: 18px; }
+.history-grid { stroke: var(--line); stroke-width: 1; }
+.history-cursor { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.history-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--text-secondary); margin: 10px 0; }
+.history-legend span, .history-map-key span { display: flex; gap: 7px; align-items: center; }
+.history-legend i { display: inline-block; width: 23px; border-top: 3px solid; flex: 0 0 23px; }
+.industrial-history .history-caption { font-size: 13px; margin: 14px 0 18px; }
+.history-open { width: 100%; justify-content: space-between; }
+.history-dialog { padding: 0; width: min(1200px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); border: 1px solid var(--line); background: var(--surface); color: var(--text); margin: auto; overflow: auto; box-shadow: 0 20px 90px #162c3633; }
+.history-dialog::backdrop { background: #162c368a; }
+.history-dialog-body { padding: 30px; }
+.history-dialog-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.history-dialog-heading h2 { font-size: 32px; margin-bottom: 8px; }
+.history-dialog-heading .button { flex-shrink: 0; }
+.history-intro { max-width: 850px; margin: 8px 0 24px; }
+.history-layout { display: grid; grid-template-columns: minmax(230px,.8fr) minmax(0,1.8fr); gap: 28px; border-block: 1px solid var(--line); padding: 24px 0; }
+.history-location { padding-right: 24px; border-right: 1px solid var(--line); min-width: 0; }
+.history-location label, .history-controls label { display: block; font-size: 14px; font-weight: 500; }
+.history-dialog select { display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 9px 30px 9px 10px; border: 1px solid var(--control-border); border-radius: 2px; background: var(--surface-raised); color: var(--text); font: inherit; font-size: 15px; }
+.history-location p { font-size: 13px; }
+.history-locator { display: block; width: 100%; margin-top: 18px; background: var(--map-ground); border: 1px solid var(--line); }
+.history-area { fill: #e3e9e5; stroke: #7e9690; stroke-width: .8; }
+.history-area.selected { fill: #85c9bc; stroke: #086c60; stroke-width: 1.5; }
+.history-ttwa-halo { fill: none; stroke: white; stroke-width: 5; }
+.history-ttwa { fill: none; stroke: #162c36; stroke-width: 2.5; stroke-dasharray: 7 4; }
+.history-map-key { display: grid; gap: 9px; margin-top: 12px; font-size: 13px; }
+.history-map-key i { width: 22px; flex: 0 0 22px; height: 12px; display: inline-block; }
+.history-key-area { background: #85c9bc; border: 1px solid #086c60; }
+.history-key-ttwa { border-top: 3px dashed #162c36; transform: translateY(5px); }
+.history-detail { min-width: 0; }
+.history-controls { display: flex; gap: 18px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.history-controls [role=group] { display: flex; }
+.history-controls button { min-height: 44px; border: 1px solid var(--control-border); background: transparent; padding: 10px 16px; font: inherit; font-size: 15px; color: var(--text); cursor: pointer; }
+.history-controls button + button { border-left: 0; }
+.history-controls button[aria-pressed=true] { background: var(--data); color: white; }
+.history-detail h3 { font-size: 22px; font-weight: 500; line-height: 1.35; margin: 24px 0 16px; }
+.history-hover { display: flex; flex-wrap: wrap; gap: 5px 16px; min-height: 44px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+.history-hover strong { color: var(--text); }
+.history-source-note { background: var(--page); padding: 14px 16px; border-left: 3px solid var(--line); }
+.history-data-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; margin-top: 20px; }
+.history-data-actions details { flex: 1; min-width: 180px; }
+.history-dialog summary { cursor: pointer; font-weight: 500; padding: 12px 0; font-size: 15px; }
+.history-data-actions details[open] { flex-basis: 100%; }
+.history-table-scroll { overflow: auto; max-height: 360px; }
+.history-table-scroll table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.history-table-scroll caption { text-align: left; font-size: 13px; padding: 10px 0; }
+.history-table-scroll th, .history-table-scroll td { text-align: right; padding: 8px; border-bottom: 1px solid var(--line); }
+.history-table-scroll th:first-child { text-align: left; }
+.history-table-scroll thead { position: sticky; top: 0; background: var(--surface); }
+.history-method { margin: 14px 0 24px; }
+.history-method p, .history-method li { font-size: 14px; line-height: 1.6; }
+.history-method a { color: var(--data); text-decoration: underline; }
+.history-dialog :focus-visible, .industrial-history button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .history-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .history-dialog-body { padding: 20px 16px; }
+  .history-dialog-heading h2 { font-size: 26px; }
+  .history-layout { grid-template-columns: 1fr; gap: 24px; }
+  .history-location { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  .history-locator { max-height: 200px; }
+  .history-controls { align-items: stretch; }
+  .history-chart text { font-size: 17px; }
+  .history-chart-compact { max-width: 540px; }
+}
+@media print { .history-open { display: none; } }
+/* On small screens, opportunities precede the supporting maps and history. */
+@media (max-width: 900px) { .workspace.has-place > .reading-panel { order: -1; } }
