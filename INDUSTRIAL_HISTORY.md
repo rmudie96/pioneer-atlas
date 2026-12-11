@@ -1,6 +1,10 @@
 # Industrial history in PIONEER
 
-The place-profile context column previews one clearly labelled historical council area and includes an **Explore industrial history** button. The dialog retains one large chart, alongside a prominent scrollable list of every overlapping council. Selecting a council button or a keyboard-accessible map shape updates the chart. Areas with more than twelve councils include a name filter. The dialog includes a locator map with the TTWA outline, manufacturing/mining employment, manufacturing business history, accessible tables, CSV downloads and source notes. The original PIONEER opportunities and calculations are unchanged. On narrow screens the opportunity content appears before the supporting context column.
+The place-profile context column leads with a manufacturing-change map and an **Explore industrial history** button. The expanded explorer is map-led: council and local-area geography controls, industry and source selectors, percentage change / numerical change / counts, a baseline selector and end-year slider. A large zoomable, pannable map drives the selected-area figures and trend. A searchable list offers an accessible alternative to map selection. CSV export contains all areas and both endpoint observations at original precision. PIONEER opportunities and research calculations are unchanged.
+
+Local areas load only on demand, separately for each TTWA. They preserve all five supplied sectors and the analyst's harmonised geography. Employment spans 2015–2024; business sites span 2010–2026. Source changes reset dates rather than splicing incompatible series. Council data also retain historical employment (1981–2018) and VAT enterprises (1994–2008).
+
+Percentage change is undefined for a zero baseline. Missing observations never become zero. Changes for high-caution boundary areas are withheld, but counts remain available with a note. Whole-area counts are retained even when the area crosses the TTWA boundary. Percentage bands are fixed; numerical colour scales use the maximum count across the full selected series and geography, so the scale stays fixed as dates change.
 
 ## Data and geography
 
@@ -29,3 +33,8 @@ Generated assets live under `reference/public/context/industrial-history/`. `pro
 Tests in `reference/tests/industrial-history.test.ts` check all profile relationships and data structure, shared-authority consistency, key source observations, grouped areas, source overlap, missing observations and CSV source/geography labels. An independent comparison of every exported observation with the original archive verified 65,408 values without alteration during implementation.
 
 The feature is implemented in `reference/src/IndustrialHistory.tsx`, with pure chart/export helpers in `industrial-history.ts` and scoped presentation rules in `industrial-history.css`.
+
+
+## Local-area build and validation
+
+Run `python reference/scripts/build-history-local-areas.py path/to/Deindustrialisation_map.zip` with Shapely and pyproj installed. The build produces 149 local-area files, with 6,991 area-to-TTWA links. The source contains 6,739 harmonised units, including 144 harmonised and 12 high-caution areas. Display boundaries are simplified by 15 metres after geographic matching. The export preserves 943,785 sector observations across the TTWA files, verified against the supplied source. Repeated units in different TTWAs have identical observations. These are contextual files, not additional research inputs to the PIONEER model.
