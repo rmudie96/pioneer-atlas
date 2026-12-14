@@ -31,8 +31,8 @@
 .hx-map-panel{padding:28px 28px 24px;min-width:0}
 .hx-map-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
 .hx-map-heading h3{font-size:25px;line-height:1.3;font-weight:500;margin:6px 0 0}
-.hx-metrics{display:flex;gap:3px;background:#eeeee8;padding:4px;flex-wrap:wrap}
-.hx-metrics button{font:inherit;font-size:14px;min-height:42px;border:0;color:var(--text-secondary);background:transparent;padding:8px 12px;cursor:pointer}
+.hx-metrics{display:flex;gap:4px;background:#eeeee8;padding:5px;flex-wrap:wrap}
+.hx-metrics button{font:inherit;font-size:18px;font-weight:500;min-height:54px;border:0;color:var(--text-secondary);background:transparent;padding:12px 20px;cursor:pointer}
 .hx-metrics button[aria-pressed=true]{background:white;color:#173e39;box-shadow:0 1px 3px #0002}
 
 .hx-map{position:relative;background:#eaf0ed;border:1px solid #d4dfd9;overflow:hidden}
@@ -46,9 +46,9 @@
 .hx-map-tools button:last-child{font-size:14px;padding:0 12px}
 .hx-map-tools button:disabled{opacity:.45;cursor:default}
 .hx-map-hover{position:absolute;bottom:0;left:0;right:0;padding:11px 16px;display:flex;justify-content:space-between;gap:12px;min-height:44px;background:#fffffff0;font-size:14px;color:#36504d;border-top:1px solid #d4dfd9;pointer-events:none}
-.hx-legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:18px 0;font-size:13px;line-height:1.5;color:var(--text-secondary)}
-.hx-legend>span{display:flex;gap:6px;align-items:center}
-.hx-legend i{display:inline-block;width:20px;height:12px;border:1px solid #0001}
+.hx-legend{display:flex;flex-wrap:wrap;gap:12px 20px;margin:20px 0;font-size:16px;line-height:1.5;color:var(--text-secondary)}
+.hx-legend>span{display:flex;gap:8px;align-items:center}
+.hx-legend i{display:inline-block;width:26px;height:16px;border:1px solid #0001}
 .hx-continuous-key{display:flex;align-items:center;gap:10px;flex:1}
 .hx-continuous-key i{width:100%;max-width:250px;height:12px}
 .hx-timeline{display:flex;align-items:center;gap:24px;background:#f4f5ef;border:1px solid var(--line);padding:20px;margin-top:22px}
@@ -140,7 +140,7 @@
  .hx-geography button{padding:12px;font-size:16px}.hx-geography button span{font-size:14px}
  .hx-map-panel{padding:22px 16px}.hx-map svg{height:clamp(320px,52dvh,500px)}
  .hx-inspector{padding:26px 20px}.hx-inspector h3{font-size:28px}
- .hx-map-heading h3{font-size:23px}.hx-metrics{width:100%;justify-content:space-between}.hx-metrics button{font-size:14px;padding:8px}
+ .hx-map-heading h3{font-size:23px}.hx-metrics{width:100%;justify-content:space-between}.hx-metrics button{font-size:16px;min-height:48px;padding:10px 12px;flex:1 0 auto}
  .hx-map-tools{right:10px;top:10px}.hx-map-hover{font-size:13px;padding:10px 12px}
  .hx-timeline{gap:14px;flex-wrap:wrap;padding:16px}.hx-timeline label{width:100px}.hx-slider{flex-basis:130px}
  .hx-timeline label:last-child{display:none}
