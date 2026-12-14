@@ -22,14 +22,16 @@
 .workspace.has-place > .reading-panel { grid-column: 2; grid-row: 1; padding: 30px; min-width: 0; }
 .place-context .context-title p { font-size: 17px; color: var(--text); line-height: 1.5; }
 .place-context .context-title h2 { font-size: 28px; }
-.place-context .atlas-map { height: 760px; padding: 20px; }
+.place-context { --context-map-height: 760px; }
+.place-context .atlas-map { height: var(--context-map-height); padding: 20px; }
 .place-context .map-stage { min-height: 380px; flex: 1; }
 .place-context .map-head { flex-wrap: wrap; }
 .place-context .map-head h2 { font-size: 24px; }
 .place-context .map-head .eyebrow { font-size: 13px; }
 .map-instruction { font-size: 14px; line-height: 1.4; margin: 10px 0; }
 .place-context .neighbourhood-legend p { font-size: 14px; line-height: 1.5; }
-.context-expanded .place-context .atlas-map { height: 950px; }
+.context-expanded .place-context { --context-map-height: 950px; }
+.context-expanded .place-context .atlas-map { height: var(--context-map-height); }
 .route-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; border-block: 1px solid var(--line); padding: 20px 0; margin: 24px 0; }
 .route-summary > span { font-size: 19px; color: var(--text); line-height: 1.4; }
 .route-summary strong { display: block; font-size: 44px; font-weight: 500; color: var(--data); }
@@ -106,7 +108,7 @@
   .workspace.has-place, .workspace.has-place.context-expanded { display: flex; flex-direction: column; }
   .workspace.has-place > .place-context { width: 100%; position: static; display: block; border-right: 0; border-bottom: 1px solid var(--line); }
   .workspace.has-place > .reading-panel { width: 100%; padding: 24px; }
-  .place-context .atlas-map { height: 680px; }
+  .place-context { --context-map-height: 680px; }
   .context-title { padding: 24px; }
   .opportunity-grid-heading { display: none; }
   .opportunity-row { grid-template-columns: minmax(0,1fr) 20px; }

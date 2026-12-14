@@ -1,16 +1,22 @@
 import type { HistoryData, Observation } from './industrial-history';
 export type Metric = 'percent' | 'change' | 'value';
 export type Source = 'historical' | 'bres' | 'vat' | 'sites';
+export type Geography = 'councils' | 'local';
+export const sourceYears:Record<Source,[number,number]> = {historical:[1981,2018],bres:[2015,2024],vat:[1994,2008],sites:[2010,2026]};
+export function sourceForGeography(source:Source,geography:Geography):Source {
+ const businesses=source==='vat'||source==='sites';
+ return geography==='councils'?(businesses?'vat':'historical'):(businesses?'sites':'bres');
+}
 export type Sector = 'A' | 'B' | 'C' | 'D' | 'E';
 export type LocalArea = { code:string; name:string; path:string; quality:string; note:string; codes:Record<string,string[]>; overlapShare:number; employment:[number,(number|null)[]|null][]; businesses:[number,(number|null)[]|null][] };
 export type LocalData = {ttwaCode:string;ttwaName:string;ttwaPath:string;areas:LocalArea[]};
 export type MapArea = {code:string;name:string;path:string;points:Observation[];quality?:string;note?:string};
 export const sectors: Record<Sector,string> = {A:'Agriculture, forestry & fishing',B:'Mining & quarrying',C:'Manufacturing',D:'Energy supply',E:'Water & waste management'};
 export const sourceInfo:Record<Source,{label:string;unit:string;short:string}> = {
- historical:{label:'Historical workforce estimates · 1981–2018',unit:'estimated workforce jobs',short:'Historical jobs'},
- bres:{label:'BRES employees · 2015–2024',unit:'employee jobs',short:'Employees'},
- vat:{label:'VAT enterprises · 1994–2008',unit:'VAT-registered enterprises',short:'Enterprises'},
- sites:{label:'Business local units · 2010–2026',unit:'business sites',short:'Business sites'},
+ historical:{label:'Historical workforce estimates � 1981-2018',unit:'estimated workforce jobs',short:'Historical jobs'},
+ bres:{label:'BRES employees � 2015-2024',unit:'employee jobs',short:'Employees'},
+ vat:{label:'VAT enterprises � 1994-2008',unit:'VAT-registered enterprises',short:'Enterprises'},
+ sites:{label:'Business local units � 2010-2026',unit:'business sites',short:'Business sites'},
 };
 export function councilAreas(data:HistoryData,source:Source,sector:Sector):MapArea[]{
  return data.authorities.map(a=>({code:a.code,name:a.name,path:a.path,points:source==='vat'||source==='sites'?a.businesses[source]:a.employment[sector==='B'?'B':'C'][source==='historical'?'historical':'bres'],note:a.codes2016.length>1?'Grouped historical council area.':undefined}));

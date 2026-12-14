@@ -1,9 +1,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { mapValue, localAreas, councilAreas, mapCsv } from '../src/history-explorer.ts';
+import { mapValue, localAreas, councilAreas, mapCsv, sourceForGeography, sourceYears } from '../src/history-explorer.ts';
+import { historySeries, historyCsv } from '../src/industrial-history.ts';
 import type { MapArea, LocalData } from '../src/history-explorer.ts';
 const area:MapArea={code:'A',name:'Example',path:'M0,0Z',points:[[2015,100],[2016,0],[2017,null],[2024,75]]};
+test('Returning from local areas restores the longer council employment or business period',()=>{
+ const employment=sourceForGeography(sourceForGeography('historical','local'),'councils');
+ assert.equal(employment,'historical');assert.deepEqual(sourceYears[employment],[1981,2018]);
+ const businesses=sourceForGeography(sourceForGeography('vat','local'),'councils');
+ assert.equal(businesses,'vat');assert.deepEqual(sourceYears[businesses],[1994,2008]);
+ assert.equal(sourceForGeography('bres','local'),'bres');assert.equal(sourceForGeography('sites','local'),'sites');
+});
+test('Full council history retains both sources, overlapping years and export observations',()=>{
+ const data=JSON.parse(readFileSync(new URL('../public/context/industrial-history/E30000249.json',import.meta.url),'utf8'));
+ const authority=data.authorities.find((a:{code:string})=>a.code===data.defaultAuthority);
+ const employment=historySeries(authority,'employment','C');
+ assert.equal(employment[0].points[0][0],1981);assert.equal(employment[1].points.at(-1)![0],2024);
+ for(const year of [2015,2016,2017,2018])assert.ok(employment.every(s=>s.points.some(p=>p[0]===year)));
+ const businesses=historySeries(authority,'businesses','C');
+ assert.equal(businesses[0].points[0][0],1994);assert.equal(businesses[1].points.at(-1)![0],2026);
+ assert.ok(businesses.every(s=>s.points.every(p=>p[0]!==2009)));
+ const csv=historyCsv(data,authority,'employment','C');
+ assert.equal(csv.split('\r\n').length,1+employment.reduce((sum,s)=>sum+s.points.length,0));
+ assert.ok(csv.includes('"1981"'));assert.ok(csv.includes('"2024"'));
+});
 test('Map calculations preserve zero, missing data and boundary cautions',()=>{
  assert.equal(mapValue(area,2015,2024,'percent'),-25);assert.equal(mapValue(area,2015,2024,'change'),-25);
  assert.equal(mapValue(area,2016,2024,'percent'),null);assert.equal(mapValue(area,2016,2024,'change'),75);
