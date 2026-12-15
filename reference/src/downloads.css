@@ -1,0 +1,62 @@
+.site-header .data-trigger {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
+  color: var(--data); font-weight: 500; font-size: 16px; white-space: nowrap;
+}
+.site-header .data-trigger:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-header nav { margin-left: auto; }
+@media (min-width: 851px) and (max-width: 1230px) {
+  .site-header .brand-descriptor { display: none; }
+  .site-header nav { gap: 14px; }
+  .site-header { gap: 16px; }
+}
+@media (max-width: 850px) {
+  .site-header .data-trigger { order: 0; font-size: 15px; }
+  .site-header nav { order: 1; }
+}
+@media (max-width: 380px) {
+  .site-header { padding-inline: 12px; gap: 4px; }
+  .site-header .data-trigger { font-size: 14px; gap: 4px; }
+  .site-header nav { gap: 4px; }
+  .site-header .header-search { min-width: 30px; }
+}
+.download-dialog {
+  color: var(--text); background: var(--surface); border: 0; padding: 0;
+  width: min(680px,calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 40px);
+  overscroll-behavior: contain; box-shadow: 0 18px 60px #162c3626;
+}
+.download-dialog::backdrop { background: #102a3499; }
+.dl-inner { padding: 26px 36px 32px; }
+.dl-inner .dialog-heading { margin-bottom: 22px; }
+.dl-inner .dialog-heading .button { padding: 6px; }
+.dl-inner h2 { font-size: clamp(26px,4vw,34px); font-weight: 500; line-height: 1.16; margin: 0; letter-spacing: -.025em; }
+.dl-inner label { display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; }
+.dl-inner select { display: block; width: 100%; min-height: 48px; font-size: 17px; padding: 10px 12px; background-color: white; color: var(--text); border: 1px solid var(--control-border); }
+.dl-inner p { line-height: 1.45; font-size: 15px; color: var(--text-secondary); }
+.dl-scope { margin: 10px 0 18px; }
+.dl-inner .dl-all { width: 100%; min-height: 50px; font-size: 17px; }
+.dl-status { margin: 9px 0 22px; text-align: center; }
+.dl-inner h3 { font-size: 19px; margin: 0 0 8px; font-weight: 500; }
+.dl-tables { border-bottom: 1px solid var(--line); }
+.dl-tables button {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; text-align: left; min-height: 45px; padding: 9px 4px;
+  border-top: 1px solid var(--line); font-size: 16px;
+}
+.dl-tables span { display: inline-flex; align-items: center; gap: 9px; color: var(--data); font-size: 14px; font-weight: 500; }
+.dl-tables button:hover { background: var(--hover); }
+.dl-note { margin: 16px 0; }
+.dl-inner .inline-link { text-align: left; font-size: 15px; }
+@media (max-width: 540px) {
+  .dl-inner { padding: 16px 18px 24px; }
+  .dl-inner .dialog-heading { margin-bottom: 14px; }
+  .download-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .dl-tables button { padding-block: 12px; }
+}
+
+@media (max-width: 360px) {
+  .dl-inner .dialog-heading { gap: 4px; }
+  .dl-inner h2 { font-size: 24px; }
+}
+@media print {
+  .site-header .data-trigger { display: none; }
+}

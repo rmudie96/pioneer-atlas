@@ -1,3 +1,4 @@
+import { DownloadDialog } from "./DownloadDialog";
 import { useEffect, useRef, useState } from "react";
 import { NeighbourhoodMap } from "./NeighbourhoodMap";
 import { IndustrialHistory } from "./IndustrialHistory";
@@ -29,6 +30,7 @@ export function App() {
   const [data, setData] = useState<Dataset | null>(null),
     [error, setError] = useState(""),
     [attempt, setAttempt] = useState(0);
+  const [downloads, setDownloads] = useState(false);
   const [method, setMethod] = useState(false),
     [searchOpen, setSearchOpen] = useState(false),
     [shareText, setShareText] = useState("");
@@ -225,6 +227,9 @@ export function App() {
             <span>Find your area</span>
           </button>
         </nav>
+        <button className="data-trigger" aria-haspopup="dialog" disabled={!data || !!routeError} onClick={() => setDownloads(true)}>
+          <Icon name="download" size={18}/>Download data
+        </button>
       </header>
       {data && !routeError && !home && !place && !route.area && (
         <NationalOutlook data={data} route={route} go={go} />
@@ -276,14 +281,6 @@ export function App() {
             aria-label="Copy link to this analytical state"
           >
             Share <Icon name="external" size={16} />
-          </Button>
-          <Button
-            onClick={exportData}
-            disabled={!data || !!routeError}
-            aria-label="Download current research data"
-          >
-            <Icon name="download" size={16} />
-            <span className="export-label">Data</span>
           </Button>
         </div>
       </div>}
@@ -346,7 +343,7 @@ export function App() {
         </main>
       ) : home ? (
         <LandingPage data={data} route={route} go={go} link={link}
-          method={() => setMethod(true)} reading={reading} download={exportData} />
+          method={() => setMethod(true)} reading={reading} download={() => setDownloads(true)} />
       ) : (
         <main
           className={`workspace ${place && !option ? "has-place" : "wide-page"} ${option ? "workspace-dossier" : ""} ${contextExpanded ? "context-expanded" : ""}`}
@@ -429,6 +426,7 @@ export function App() {
 
         </main>
       )}
+      {downloads && data && <DownloadDialog data={data} route={route} onClose={() => setDownloads(false)} exportView={exportData} />}
       <MethodDialog open={method} onClose={() => setMethod(false)} />
       {searchOpen && data && (
         <PlaceSearchDialog

@@ -82,7 +82,7 @@ export function LandingPage({ data, route, go, link, method, reading, download }
         <div className="front-reading-item"><span className="eyebrow">02 / EXPAND</span><h3>Build on what is already there.</h3><p>Find opportunities to grow industries that already exist locally.</p></div>
         <div className="front-reading-item"><span className="eyebrow">03 / DIVERSIFY</span><h3>See what could come next.</h3><p>Explore new industries connected to a place’s existing capabilities and occupational strengths.</p></div>
       </section>
-      <footer className="front-footer"><span>Independent Commission on Neighbourhoods</span><div><Button onClick={download}><Icon name="download" size={16} />England data</Button><Button onClick={method}>Sources & interpretation <Icon name="arrow" size={16} /></Button></div></footer>
+      <footer className="front-footer"><span>Independent Commission on Neighbourhoods</span><div><Button onClick={download}><Icon name="download" size={16} />Download data</Button><Button onClick={method}>Sources & interpretation <Icon name="arrow" size={16} /></Button></div></footer>
     </main>
   );
 }
