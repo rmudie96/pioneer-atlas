@@ -71,14 +71,14 @@ export function DownloadDialog({data,route,onClose,exportView}:{
       </div>
       <label htmlFor="dl-area">Choose an area</label>
       <select id="dl-area" disabled={busy} value={scope} onChange={e=>{setScope(e.target.value);setMessage("");}}>
-        {selected.length>0 && <option value="selection">{label}</option>}
-        <option value="england">England · All {data.places.length} local economies</option>
+        {selected.length>0 && <option value="selection">{route.view==="compare" ? "Current comparison" : label}</option>}
+        <option value="england">England · All areas</option>
         <optgroup label="Travel to Work Areas">
           {[...data.places].sort((a,b)=>a.name.localeCompare(b.name)).map(p=><option key={p.code} value={p.code}>{p.name}</option>)}
         </optgroup>
       </select>
       <p className="dl-scope">{places.length===1 ? "1 Travel to Work Area" : places.length+" Travel to Work Areas"} · {total.toLocaleString("en-GB")} published industry {total===1?"estimate":"estimates"} · All three scenarios</p>
-      {scope==="selection" && <p className="dl-note">Includes each overlapping local economy in full, once. {places.map(p=>p.name).join(", ")}.</p>}
+      {scope==="selection" && <p className="dl-note">Includes each overlapping local economy once in full ({places.map(p=>p.name).join(", ")}).</p>}
       <Button className="button-primary dl-all" disabled={busy} onClick={()=>download()}><Icon name="download"/>Download all tables (ZIP)</Button>
       <p className="dl-status" role="status">{message || "Includes Excel-compatible CSV files and a guide to the figures."}</p>
       <h3>Individual tables</h3>
