@@ -1,12 +1,13 @@
 """Build public PIONEER download inputs from the final ranked model and UK trade evidence.
 Run with python scripts/prepare-downloads.py <path to processed data>.
-Only model inputs for the public tables are included. No unrounded market values are published.
+ITC product-market estimates are UK-wide. Convert US$ thousands to whole pounds using the model rate.
 """
 import csv
 import gzip
 import json
 import sys
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 source = Path(sys.argv[1])
@@ -68,18 +69,30 @@ for r in rows("national_product_industry_opportunities"):
 for sic, count in expected.items():
     check(len(set(links[sic]))==len(links[sic])==count,(sic,count))
 markets = defaultdict(dict)
+gbp_per_usd = Decimal("0.74")
+def pounds(row, field):
+    usd_thousands = Decimal(row[field+"_usd_thousand"])
+    check(usd_thousands.is_finite() and usd_thousands >= 0, (field,usd_thousands))
+    return int((usd_thousands * 1000 * gbp_per_usd).to_integral_value(rounding=ROUND_HALF_UP))
+
 for r in rows("itc_export_potential_product_market"):
     code = r["itc_product_group_code"]
     if code not in descriptions or float(r["unrealized_potential_usd_thousand"] or 0)<=0:
         continue
     name = r["market"].strip()
     check(name and name not in markets[code],(code,name))
-    markets[code][name] = float(r["unrealized_potential_usd_thousand"])
+    check(r["monetary_unit"]=="US$ thousand" and r["projection_horizon"]=="2030"
+          and r["current_exports_reference"]=="weighted_average_2020_2024", (code,name))
+    values = [pounds(r,k) for k in ("current_exports","export_potential","unrealized_potential")]
+    check(abs(values[1]-values[0]-values[2])<=1,(code,name,values))
+    markets[code][name] = values
 for code, count in market_counts.items():
     check(len(markets[code])==count,(code,count,len(markets[code])))
 countries = sorted(set(m for row in markets.values() for m in row))
 indexes = {name:i for i,name in enumerate(countries)}
-products = {c:[desc,[indexes[m] for m in sorted(markets[c],key=markets[c].get,reverse=True)]] for c,desc in descriptions.items()}
-print(len(countries),len(products),sum(len(markets[c]) for row in links.values() for c in row))
-write("pioneer-trade",dict(links=links,products=products,countries=countries))
-
+products = {}
+for code,desc in descriptions.items():
+    pairs = sorted(markets[code].items(),key=lambda item: -item[1][2])
+    products[code] = [desc,[[indexes[name],*values] for name,values in pairs]]
+check(sum(map(len,markets.values()))==144178,"Incomplete ITC market table")
+write("pioneer-itc",dict(links=links,products=products,countries=countries,gbpPerUsd=float(gbp_per_usd)))

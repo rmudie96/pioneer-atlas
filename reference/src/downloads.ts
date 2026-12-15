@@ -6,7 +6,9 @@ type Sector = [route:"Expansion"|"Diversification", jobsLow:number, jobsHigh:num
 export type Model = {titles:Record<string,string>; areas:Record<string,Record<string,Sector>>};
 export type Trade = {
   links:Record<string,string[]>;
-  products:Record<string,[string,number[]]>;
+  // Monetary values in whole pounds, in the same order as the source ITC fields.
+  products:Record<string,[string,[country:number,exports:number,potential:number,unrealised:number][]]>;
+  gbpPerUsd:number;
   countries:string[];
 };
 
@@ -52,7 +54,9 @@ export function* tradeRows(places:Place[], model:Model, trade:Trade) {
     const prefix = single ? [single.name,single.code,title(sic),model.areas[single.code][sic][0]] : [title(sic)];
     for(const product of trade.links[sic]) {
       const [name,markets] = trade.products[product];
-      for(const market of markets) yield [...prefix,product,name,trade.countries[market]];
+      for(const [market,current,potential,unrealised] of markets) {
+        yield [...prefix,product,name,trade.countries[market],current/1e6,potential/1e6,unrealised/1e6];
+      }
     }
   }
 }
@@ -71,8 +75,10 @@ export function workbook(places:Place[], model:Model, trade?:Trade) {
     const local=places.length===1;
     sheets.push({
       name:"Products and markets",
-      columns:[...(local?columns:["Sector"]),"Product code","Product","Potential market"],
-      widths:[...(local?[23,15,43,20]:[48]),18,68,36],
+      note:"ITC UK estimates at US$1 = \u00a3"+trade.gbpPerUsd+". Count each product code and market only once across sectors.",
+      columns:[...(local?columns:["Sector"]),"Product code","Product","Potential market",
+        "UK exports (\u00a3m)\n2020\u201324 weighted average","UK export potential (\u00a3m)\n2030","Unrealised UK potential (\u00a3m)\n2030"],
+      widths:[...(local?[23,15,43,20]:[48]),18,60,32,32,31,35],
       rows:tradeRows(sorted,model,trade),freeze:0,height:44,accent:local?4:1
     });
   }

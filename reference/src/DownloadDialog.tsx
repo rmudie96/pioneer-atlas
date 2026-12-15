@@ -47,7 +47,7 @@ export function DownloadDialog({data,route,onClose}:{
     try {
       const [model,trade]=await Promise.all([
         load<Model>("sectors",task.signal),
-        mode==="Advanced" ? load<Trade>("trade",task.signal) : undefined,
+        mode==="Advanced" ? load<Trade>("itc",task.signal) : undefined,
       ]);
       const file=await workbook(places,model,trade);
       if(task.signal.aborted) return;
@@ -79,11 +79,11 @@ export function DownloadDialog({data,route,onClose}:{
       <div className="dl-options">
         {(["Basic","Advanced"] as const).map(mode=>
           <button key={mode} disabled={!!busy} onClick={()=>download(mode)} aria-label={"Download "+mode+" Excel workbook"}>
-            <span><strong>{mode}</strong><small>{mode==="Basic"?"One row per area and sector.":"Adds a sheet of products and potential markets by sector."}</small></span>
+            <span><strong>{mode}</strong><small>{mode==="Basic"?"One row per area and sector.":"Adds ITC estimates of UK exports and untapped potential by product and market."}</small></span>
             <span className="dl-format">{busy===mode?"Preparing…":"Excel"} <Icon name="download" size={18}/></span>
           </button>)}
       </div>
-      <p className="dl-note">Figures are ranges for the whole sector. Products and markets show UK opportunities.</p>
+      <p className="dl-note">Jobs and revenue uplifts apply to the whole sector. ITC figures are UK-wide.</p>
       {error && <p role="alert">Unable to prepare the workbook. Please try again.</p>}
     </div>
   </dialog>;
