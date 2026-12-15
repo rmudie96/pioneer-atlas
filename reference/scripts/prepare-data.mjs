@@ -52,22 +52,3 @@ await writeFile(
 console.log(
   "Prepared all 149 places, 2,643 unchanged propositions and 149 neighbourhood maps.",
 );
-
-// A single on-demand request for the national tables instead of 447 map files.
-// Exclude SVG paths. The application uses the same published observations.
-const { gzipSync } = await import("node:zlib");
-const context = {};
-const load = async path => JSON.parse(await readFile(new URL("../public/" + path + ".json", import.meta.url), "utf8"));
-for (const {code} of places) {
-  const [n, c, m] = await Promise.all([
-    load("data/neighbourhoods/" + code),
-    load("context/industrial-history/" + code),
-    load("context/industrial-history/local-areas/" + code),
-  ]);
-  if ([n,c,m].some(d => d.ttwaCode !== code) || !n.neighbourhoods.length || !c.authorities.length || !m.areas.length)
-    throw Error("Incomplete download data for " + code);
-  context[code] = { neighbourhoods: n.neighbourhoods, councils: c.authorities, local: m.areas };
-}
-const packed = gzipSync(JSON.stringify(context, (key, v) => key === "path" ? undefined : v));
-await writeFile(new URL("../src/download-context.bin", import.meta.url), packed);
-console.log("Prepared download tables for", places.length, "places in", packed.length, "bytes.");

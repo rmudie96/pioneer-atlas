@@ -19,8 +19,7 @@ import {
   NationalOutlook,
 } from "./ExploreViews";
 import { AreaView } from "./AreaViews";
-import { exportSelection, industryName } from "./exploration";
-import employmentBase from "../public/context/employment-base.json";
+import { industryName } from "./exploration";
 import { LandingPage } from "./LandingPage";
 
 export function App() {
@@ -140,32 +139,6 @@ export function App() {
     } catch {
       setShareText(window.location.href);
     }
-  }
-  function exportData() {
-    if (!data) return;
-    const selected = exportSelection(data, route);
-    const payload = {
-      ...selected,
-      employmentScale: {
-        ...employmentBase,
-        totals: Object.fromEntries(
-          selected.places.map((p) => [
-            p.code,
-            (employmentBase.totals as Record<string, number>)[p.code],
-          ]),
-        ),
-      },
-    };
-    const url = URL.createObjectURL(
-      new Blob([JSON.stringify(payload, null, 2)], {
-        type: "application/json",
-      }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `pioneer-${route.place ?? route.view ?? "england"}-${route.industry ?? route.sector ?? "portfolio"}-${route.scenario}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const routeError = data ? validateRoute(route, data) : undefined;
   const view = route.view ?? "explore",
@@ -426,7 +399,7 @@ export function App() {
 
         </main>
       )}
-      {downloads && data && <DownloadDialog data={data} route={route} onClose={() => setDownloads(false)} exportView={exportData} />}
+      {downloads && data && <DownloadDialog data={data} route={route} onClose={() => setDownloads(false)} />}
       <MethodDialog open={method} onClose={() => setMethod(false)} />
       {searchOpen && data && (
         <PlaceSearchDialog

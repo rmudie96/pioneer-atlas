@@ -2,4 +2,3 @@ node_modules/
 dist/
 public/data/
 *.tsbuildinfo
-src/download-context.bin

@@ -21,7 +21,7 @@
 }
 .download-dialog {
   color: var(--text); background: var(--surface); border: 0; padding: 0;
-  width: min(680px,calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 40px);
+  width: min(580px,calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 40px);
   overscroll-behavior: contain; box-shadow: 0 18px 60px #162c3626;
 }
 .download-dialog::backdrop { background: #102a3499; }
@@ -32,31 +32,24 @@
 .dl-inner label { display: block; font-size: 16px; font-weight: 500; margin-bottom: 8px; }
 .dl-inner select { display: block; width: 100%; min-height: 48px; font-size: 17px; padding: 10px 12px; background-color: white; color: var(--text); border: 1px solid var(--control-border); }
 .dl-inner p { line-height: 1.45; font-size: 15px; color: var(--text-secondary); }
-.dl-scope { margin: 10px 0 18px; }
-.dl-inner .dl-all { width: 100%; min-height: 50px; font-size: 17px; }
-.dl-status { margin: 9px 0 22px; text-align: center; }
-.dl-inner h3 { font-size: 19px; margin: 0 0 8px; font-weight: 500; }
-.dl-tables { border-bottom: 1px solid var(--line); }
-.dl-tables button {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  width: 100%; text-align: left; min-height: 45px; padding: 9px 4px;
-  border-top: 1px solid var(--line); font-size: 16px;
+.dl-inner .dl-intro { margin: 18px 0; color:var(--text); font-size: 17px; }
+.dl-options { border-top: 1px solid var(--line); }
+.dl-options button {
+  display:flex; align-items:center; gap:16px; width:100%; text-align:left;
+  justify-content:space-between; padding:18px 4px; border-bottom:1px solid var(--line);
 }
-.dl-tables span { display: inline-flex; align-items: center; gap: 9px; color: var(--data); font-size: 14px; font-weight: 500; }
-.dl-tables button:hover { background: var(--hover); }
-.dl-note { margin: 16px 0; }
-.dl-inner .inline-link { text-align: left; font-size: 15px; }
-@media (max-width: 540px) {
-  .dl-inner { padding: 16px 18px 24px; }
-  .dl-inner .dialog-heading { margin-bottom: 14px; }
-  .download-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
-  .dl-tables button { padding-block: 12px; }
+.dl-options button:hover, .dl-options button:focus-visible { background:var(--hover); }
+.dl-options strong { font-size:20px; font-weight:500; }
+.dl-options small { display:block; font-size:15px; line-height:1.4; color:var(--text-secondary); margin-top:4px; }
+.dl-format { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; font-size:16px; font-weight:500; background:var(--data); color:white; }
+.dl-inner .dl-note { margin:16px 0 0; font-size:14px; }
+.dl-inner [role=alert] { color:var(--review); margin-top:12px; }
+@media (max-width:540px) {
+  .dl-inner { padding:16px 18px 24px; }
+  .dl-inner .dialog-heading { gap:6px; margin-bottom:14px; }
+  .dl-inner h2 { font-size:24px; }
+  .download-dialog { width:calc(100% - 16px); max-height:calc(100dvh - 16px); }
+  .dl-options button { padding:14px 0; gap:10px; }
+  .dl-format { gap:6px; padding:12px; font-size:15px; }
 }
-
-@media (max-width: 360px) {
-  .dl-inner .dialog-heading { gap: 4px; }
-  .dl-inner h2 { font-size: 24px; }
-}
-@media print {
-  .site-header .data-trigger { display: none; }
-}
+@media print { .site-header .data-trigger { display:none; } }
