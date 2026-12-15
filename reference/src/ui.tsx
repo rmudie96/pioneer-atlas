@@ -5,7 +5,7 @@ import type { AreaSelection, Place, Scenario } from "./model";
 import { Search } from "./GeoSearch";
 export { Search } from "./GeoSearch";
 import { scenarioDescriptions } from "./exploration";
-import { horizonNote } from "./realisation";
+import { ModelAppendix } from "./ModelAppendix";
 
 export function Icon({
   name,
@@ -214,83 +214,22 @@ export function MethodDialog({
   return (
     <dialog
       ref={ref}
-      className="method-dialog"
+      className="method-dialog model-guide"
       aria-labelledby="method-title"
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
     >
-      <div className="dialog-heading">
-        <span className="eyebrow">A GUIDE TO THE EVIDENCE</span>
+      <div className="dialog-heading model-tools">
+        <a href="./PIONEER-Atlas-Technical-Appendix.pdf" download>
+          <Icon name="download" size={16} /> Download technical appendix (PDF)
+        </a>
         <Button onClick={onClose} aria-label="Close model guide">
           <Icon name="close" />
         </Button>
       </div>
-      <h2 id="method-title">How to read PIONEER</h2>
-      <p>
-        PIONEER identifies conditional industrial opportunities in England’s
-        local economies. These are research scenarios, not forecasts or
-        investment recommendations.
-      </p>
-      <h3>What the numbers mean</h3>
-      <p>
-        Direct employment is gross full-time-equivalent employment supported in
-        the TTWA if its allocated export scenario is realised. It is not net new
-        jobs. Associated supply-chain FTE is UK-wide and is not located in the
-        selected place.
-      </p>
-      <h3>Three scenarios, two bounds</h3>
-      <p>
-        The scenarios represent achieving one-third, two-thirds or all of the
-        unrealised export potential covered by the model. Every place and industry
-        keeps its original full-potential allocation; the smaller scenarios are
-        exactly one-third and two-thirds of those export and employment figures.
-        The full-potential allocation is split equally between expansion and
-        diversification where both routes exist. Existing single-route exceptions
-        are retained. The England figures cover the 89 industries (SIC) retained for this model,
-        not every product in the ITC dataset.
-      </p>
-      <p>
-        The lower envelope uses the existing England employment-share benchmark;
-        the upper treats the full cleanly mapped national opportunity as
-        contestable. Bounds are not confidence intervals. Conversion retains the
-        fixed US$1 = £0.74 model assumption.
-      </p>
-      <h3>Order and evidence</h3>
-      <p>
-        Industries are ordered by employment or export opportunity in the selected
-        scenario, using the lower estimate. Original research ranks remain in
-        downloaded data for traceability; they are not confidence ratings. Relatedness and workforce percentiles
-        compare places for the same industry. The four evidence ratings remain
-        separate.
-      </p>
-      <h3>Geography and scope</h3>
-      <p>
-        The map retains the original 149 TTWA boundaries (2011). National need
-        is the percentile of the share of residents in the most deprived 20% of
-        English neighbourhoods, not an official TTWA IMD decile. Place totals
-        cover each complete candidate portfolio. Lists show the original leading
-        expansion propositions and all existing modelled diversification candidates.
-        Ten further industries per place are presented separately for exploration:
-        they have no local export or employment estimates and add nothing to totals.
-        Neighbourhood detail uses the existing
-        2021 LSOAs and IoD 2025 deciles, not an allocation of jobs to residents.
-      </p>
-      <h3>Products and markets</h3>
-      <p>
-        Products are linked national markets, not proof of local production. The
-        displayed market names are the existing leading-market context, not a
-        new aggregate ranking or a product-specific destination table.
-      </p>
-      <p className="source-note">
-        Sources: existing PIONEER final place layer; ITC export potential; ONS
-        employment, geography and 2023 input-output employment effects; IoD
-        2025. Research release f77e59d. Original full-potential allocations and
-        analytical thresholds are retained; smaller scenarios now use fixed
-        realisation shares.
-      </p>
-      <p>{horizonNote}</p>
+      <ModelAppendix />
       <Button className="button-primary" onClick={onClose}>
         Return to the atlas <Icon name="arrow" />
       </Button>

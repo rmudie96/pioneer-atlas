@@ -1,0 +1,68 @@
+.method-dialog.model-guide {
+  width: min(800px, calc(100% - 24px));
+  padding-top: 0;
+  overscroll-behavior: contain;
+}
+.model-guide .model-tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px 0;
+  gap: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.model-tools a {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+.model-tools svg { flex-shrink: 0; }
+.model-appendix section { margin-top: 28px; }
+.model-appendix h2 { font-size: clamp(25px, 4vw, 32px); }
+.model-appendix h3 { font-size: 21px; line-height: 1.3; color: var(--accent); }
+.model-appendix p, .model-appendix dl { line-height: 1.55; }
+.model-appendix p + p { margin-top: 12px; }
+.model-appendix dl, .model-appendix .burnley-example {
+  background: var(--map-land);
+  padding: 16px;
+  margin: 16px 0;
+}
+.model-appendix dt { font-weight: 600; color: var(--accent); }
+.model-appendix dd { margin: 4px 0 0; }
+.model-appendix dd + dt { margin-top: 14px; }
+.model-appendix .burnley-example { border-left: 3px solid var(--accent); }
+.model-appendix table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  margin: 16px 0;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.model-appendix :is(th, td) {
+  padding: 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.model-appendix th:first-child { text-align: left; width: 26%; }
+.model-appendix thead { background: var(--text); color: var(--surface); }
+.model-appendix footer {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 12px;
+  color: var(--text-secondary);
+}
+.model-appendix footer p { font-size: 14px; }
+@media (max-width: 520px) {
+  .model-guide .model-tools a, .model-appendix table { font-size: 14px; }
+  .model-appendix :is(th, td) { padding: 8px 4px; }
+  .model-appendix h3 { font-size: 19px; }
+  .method-dialog.model-guide { padding-inline: 14px; }
+}

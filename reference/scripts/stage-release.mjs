@@ -29,6 +29,8 @@ for (const file of await readdir(new URL("assets/", dist)))
 await cp(new URL("context/", dist), new URL("context/", root), {
   recursive: true,
 });
+const appendix = "PIONEER-Atlas-Technical-Appendix.pdf";
+await copyFile(new URL(appendix, dist), new URL(appendix, root));
 await copyFile(new URL("index.html", dist), new URL("index.html", root));
 await copyFile(new URL("pioneer-share-square.png", dist), new URL("pioneer-share-square.png", root));
 await copyFile(
